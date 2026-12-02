@@ -1,0 +1,16 @@
+method,label,rows,seconds_median,rows_per_sec
+row_commit,Hər sətir ayrıca COMMIT,1000,2.3002,435
+row_single_tx,"Sətir-sətir, bir tranzaksiya",1000,0.3919,2551
+executemany,executemany (toplu),1000,0.1365,7326
+to_sql_multi,pandas.to_sql(method='multi'),1000,0.1527,6548
+copy,COPY FROM STDIN,1000,0.0196,50895
+row_commit,Hər sətir ayrıca COMMIT,5000,20.3097,246
+row_single_tx,"Sətir-sətir, bir tranzaksiya",5000,1.6107,3104
+executemany,executemany (toplu),5000,0.264,18936
+to_sql_multi,pandas.to_sql(method='multi'),5000,0.4515,11075
+copy,COPY FROM STDIN,5000,0.0419,119279
+row_commit,Hər sətir ayrıca COMMIT,20000,59.677,335
+row_single_tx,"Sətir-sətir, bir tranzaksiya",20000,5.8701,3407
+executemany,executemany (toplu),20000,1.1238,17797
+to_sql_multi,pandas.to_sql(method='multi'),20000,1.5812,12649
+copy,COPY FROM STDIN,20000,0.1337,149565

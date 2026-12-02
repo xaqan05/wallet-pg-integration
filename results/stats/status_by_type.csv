@@ -1,0 +1,6 @@
+txn_type,failed,pending,success
+deposit,333,95,21903
+payment,2021,80,19872
+transfer_in,0,0,7368
+transfer_out,1288,0,7368
+withdrawal,1150,20,4513

@@ -1,0 +1,14 @@
+{
+  "batch_size": 1000,
+  "first_run": {
+    "inserted": 300,
+    "updated": 400,
+    "unchanged": 300
+  },
+  "second_run": {
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 1000
+  },
+  "transactions_reimport_new_rows": 0
+}

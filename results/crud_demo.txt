@@ -1,0 +1,9 @@
+=== CRUD əməliyyatlarının nümayişi ===
+[INSERT] Yeni istifadəçi yaradıldı: id=5001, e-poçt=demo.user@example.az, pul kisələri=['AZN', 'USD']
+[SELECT] E-poçta görə tapıldı: User(id=5001, email='demo.user@example.az', city='Bakı')
+[SELECT] Bakıdan ilk 3 istifadəçi: ['Anar Rəhimov', 'Günel Zeynalova', 'Zəhra Səfərova']
+[SELECT] 1 nömrəli istifadəçinin pul kisələri: [{'wallet_id': 1, 'currency': 'AZN', 'balance': Decimal('250.54'), 'txn_count': 12}]
+[UPDATE] Əlaqə məlumatları yeniləndi: telefon=+994709998877, şəhər=Gəncə
+[UPDATE] 01.10.2025-dən sonra əməliyyatı olmayan 587 istifadəçi passiv edilərdi (nümayiş üçün ROLLBACK edildi)
+[DELETE] Demo istifadəçi silindi: True
+[DELETE] ON DELETE CASCADE yoxlaması: istifadəçinin qalan pul kisələri = 0

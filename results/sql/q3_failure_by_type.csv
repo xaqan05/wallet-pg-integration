@@ -1,0 +1,6 @@
+txn_type,total,failed,failed_pct,insufficient_funds,technical_error,pending
+withdrawal,5683,1150,20.24,1065,85,20
+transfer_out,8656,1288,14.88,1099,189,0
+payment,21973,2021,9.2,1671,350,80
+deposit,22331,333,1.49,0,333,95
+transfer_in,7368,0,0.0,0,0,0

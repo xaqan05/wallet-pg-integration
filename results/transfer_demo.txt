@@ -1,0 +1,7 @@
+Başlanğıc: {6646: Decimal('500.00'), 6647: Decimal('0.00')}
+1) Uğurlu köçürmə 120.50 → TransferResult(transfer_id=8657, status='success', replayed=False); balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+2) Eyni external_id ilə təkrar sorğu → TransferResult(transfer_id=8657, status='success', replayed=True); balans dəyişmədi: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+3) Balans çatmır → ROLLBACK: Balans kifayət etmir: 379.50 < 10000.00; balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+4) Pul çıxıldıqdan sonra xəta → ROLLBACK: Simulyasiya: pul çıxıldıqdan sonra sistem xətası; balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+5) Birbaşa SQL ilə mənfi balans cəhdi → CHECK məhdudiyyəti işlədi: CheckViolation; balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+6) Paralel təcrübə: {"naive": {"threads": 50, "successful_calls": 50, "expected_from": 500.0, "actual_from": 980.0, "expected_to": 500.0, "actual_to": 30.0, "money_total_after": 1010.0, "money_total_before": 1000.0, "seconds": 0.33}, "locked": {"threads": 50, "successful_calls": 50, "expected_from": 500.0, "actual_from": 500.0, "expected_to": 500.0, "actual_to": 500.0, "money_total_after": 1000.0, "money_total_before": 1000.0, "seconds": 1.9}}

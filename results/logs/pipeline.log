@@ -1,0 +1,56 @@
+2026-12-02 22:47:43 | INFO    | src.db | PostgreSQL hazırdır: PostgreSQL 16.13 (Debian 16.13-1.pgdg13+1) on x86_64-pc-linux-gnu
+2026-12-02 22:47:43 | INFO    | main | ────────── Mərhələ: generate ──────────
+2026-12-02 22:47:45 | INFO    | src.generate_data | Dataset yaradıldı: {'users_raw': 5120, 'wallets_raw': 6643, 'transactions_raw': 66963, 'transfers_raw': 8696, 'transactions_true': 66011, 'transfers_true': 8656}
+2026-12-02 22:47:45 | INFO    | main | Mərhələ generate bitdi (2.7 san)
+2026-12-02 22:47:45 | INFO    | main | ────────── Mərhələ: clean ──────────
+2026-12-02 22:47:46 | INFO    | src.clean | Xam məlumatlar oxundu: users=5120, wallets=6643, transactions=66963, transfers=8696
+2026-12-02 22:47:47 | INFO    | src.clean | Təmizləmə bitdi: users 5120→5000, transactions 66963→66011
+2026-12-02 22:47:47 | INFO    | main | Mərhələ clean bitdi (1.2 san)
+2026-12-02 22:47:47 | INFO    | main | ────────── Mərhələ: load ──────────
+2026-12-02 22:47:47 | INFO    | src.db | SQL faylı icra olundu: 01_schema.sql
+2026-12-02 22:47:48 | INFO    | src.load | users        cədvəlinə   5000 sətir yazıldı (0.93 san)
+2026-12-02 22:47:48 | INFO    | src.load | wallets      cədvəlinə   6643 sətir yazıldı (0.59 san)
+2026-12-02 22:47:50 | INFO    | src.load | transfers    cədvəlinə   8656 sətir yazıldı (1.34 san)
+2026-12-02 22:48:01 | INFO    | src.load | transactions cədvəlinə  66011 sətir yazıldı (11.36 san)
+2026-12-02 22:48:01 | INFO    | main | Cədvəllərdəki sətirlər: {'users': 5000, 'wallets': 6643, 'transfers': 8656, 'transactions': 66011}
+2026-12-02 22:48:01 | INFO    | main | Mərhələ load bitdi (14.8 san)
+2026-12-02 22:48:01 | INFO    | main | ────────── Mərhələ: analyze ──────────
+2026-12-02 22:48:02 | INFO    | src.analysis | NumPy statistikası: orta=73.53, median=38.28, std=116.36
+2026-12-02 22:48:02 | INFO    | src.analysis | SQL q1_monthly_turnover      → 12 sətir
+2026-12-02 22:48:02 | INFO    | src.analysis | SQL q2_top_spenders          → 10 sətir
+2026-12-02 22:48:02 | INFO    | src.analysis | SQL q3_failure_by_type       → 5 sətir
+2026-12-02 22:48:02 | INFO    | src.analysis | SQL q4_city_balances         → 11 sətir
+2026-12-02 22:48:02 | INFO    | src.analysis | SQL q5_monthly_growth        → 12 sətir
+2026-12-02 22:48:02 | INFO    | src.analysis | SQL q6_merchant_categories   → 8 sətir
+2026-12-02 22:48:02 | INFO    | src.analysis | SQL q7_balance_consistency   → 1 sətir
+2026-12-02 22:48:03 | INFO    | src.analysis | Qrafiklər yaradıldı: results/charts/
+2026-12-02 22:48:03 | INFO    | main | Balans uyğunluğu: 6643 pul kisəsi yoxlandı, uyğunsuzluq = 0
+2026-12-02 22:48:03 | INFO    | main | Mərhələ analyze bitdi (1.3 san)
+2026-12-02 22:48:03 | INFO    | main | ────────── Mərhələ: crud ──────────
+2026-12-02 22:48:03 | INFO    | src.crud | === CRUD əməliyyatlarının nümayişi ===
+2026-12-02 22:48:03 | INFO    | src.crud | [INSERT] Yeni istifadəçi yaradıldı: id=5001, e-poçt=demo.user@example.az, pul kisələri=['AZN', 'USD']
+2026-12-02 22:48:03 | INFO    | src.crud | [SELECT] E-poçta görə tapıldı: User(id=5001, email='demo.user@example.az', city='Bakı')
+2026-12-02 22:48:03 | INFO    | src.crud | [SELECT] Bakıdan ilk 3 istifadəçi: ['Anar Rəhimov', 'Günel Zeynalova', 'Zəhra Səfərova']
+2026-12-02 22:48:03 | INFO    | src.crud | [SELECT] 1 nömrəli istifadəçinin pul kisələri: [{'wallet_id': 1, 'currency': 'AZN', 'balance': Decimal('250.54'), 'txn_count': 12}]
+2026-12-02 22:48:03 | INFO    | src.crud | [UPDATE] Əlaqə məlumatları yeniləndi: telefon=+994709998877, şəhər=Gəncə
+2026-12-02 22:48:03 | INFO    | src.crud | [UPDATE] 01.10.2025-dən sonra əməliyyatı olmayan 587 istifadəçi passiv edilərdi (nümayiş üçün ROLLBACK edildi)
+2026-12-02 22:48:03 | INFO    | src.crud | [DELETE] Demo istifadəçi silindi: True
+2026-12-02 22:48:03 | INFO    | src.crud | [DELETE] ON DELETE CASCADE yoxlaması: istifadəçinin qalan pul kisələri = 0
+2026-12-02 22:48:03 | INFO    | main | Mərhələ crud bitdi (0.1 san)
+2026-12-02 22:48:03 | INFO    | main | ────────── Mərhələ: transfer ──────────
+2026-12-02 22:48:03 | INFO    | main | Başlanğıc: {6646: Decimal('500.00'), 6647: Decimal('0.00')}
+2026-12-02 22:48:03 | INFO    | main | 1) Uğurlu köçürmə 120.50 → TransferResult(transfer_id=8657, status='success', replayed=False); balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+2026-12-02 22:48:03 | INFO    | main | 2) Eyni external_id ilə təkrar sorğu → TransferResult(transfer_id=8657, status='success', replayed=True); balans dəyişmədi: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+2026-12-02 22:48:03 | INFO    | main | 3) Balans çatmır → ROLLBACK: Balans kifayət etmir: 379.50 < 10000.00; balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+2026-12-02 22:48:03 | INFO    | main | 4) Pul çıxıldıqdan sonra xəta → ROLLBACK: Simulyasiya: pul çıxıldıqdan sonra sistem xətası; balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+2026-12-02 22:48:03 | INFO    | main | 5) Birbaşa SQL ilə mənfi balans cəhdi → CHECK məhdudiyyəti işlədi: CheckViolation; balanslar: {6646: Decimal('379.50'), 6647: Decimal('120.50')}
+2026-12-02 22:48:03 | INFO    | src.transfer | Paralel təcrübə [naive]: gözlənilən 500.00 / faktiki 980.00, alıcı 30.00, 0.33 san
+2026-12-02 22:48:05 | INFO    | src.transfer | Paralel təcrübə [locked]: gözlənilən 500.00 / faktiki 500.00, alıcı 500.00, 1.90 san
+2026-12-02 22:48:05 | INFO    | main | 6) Paralel təcrübə: {"naive": {"threads": 50, "successful_calls": 50, "expected_from": 500.0, "actual_from": 980.0, "expected_to": 500.0, "actual_to": 30.0, "money_total_after": 1010.0, "money_total_before": 1000.0, "seconds": 0.33}, "locked": {"threads": 50, "successful_calls": 50, "expected_from": 500.0, "actual_from": 500.0, "expected_to": 500.0, "actual_to": 500.0, "money_total_after": 1000.0, "money_total_before": 1000.0, "seconds": 1.9}}
+2026-12-02 22:48:05 | INFO    | main | Mərhələ transfer bitdi (2.5 san)
+2026-12-02 22:48:05 | INFO    | main | ────────── Mərhələ: upsert ──────────
+2026-12-02 22:48:06 | INFO    | src.upsert | UPSERT 1-ci icra: {'inserted': 300, 'updated': 400, 'unchanged': 300}
+2026-12-02 22:48:06 | INFO    | src.upsert | UPSERT 2-ci icra (eyni paket): {'inserted': 0, 'updated': 0, 'unchanged': 1000}
+2026-12-02 22:48:06 | INFO    | src.upsert | Mövcud 1000 əməliyyatın təkrar idxalı: 0 yeni sətir (gözlənilən 0)
+2026-12-02 22:48:06 | INFO    | main | Mərhələ upsert bitdi (0.7 san)
+2026-12-02 22:48:06 | INFO    | main | Hamısı hazırdır (23.2 san). Nəticələr: results/

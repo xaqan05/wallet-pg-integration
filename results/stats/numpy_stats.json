@@ -1,0 +1,92 @@
+{
+  "overall_success_azn": {
+    "count": 53938,
+    "sum": 3965835.11,
+    "mean": 73.53,
+    "median": 38.28,
+    "std": 116.36,
+    "variance": 13539.28,
+    "min": 0.5,
+    "max": 4029.65,
+    "q25": 17.39,
+    "q75": 83.06,
+    "p95": 250.98,
+    "cv_pct": 158.3
+  },
+  "by_type_success_azn": {
+    "deposit": {
+      "count": 18764,
+      "sum": 2599033.51,
+      "mean": 138.51,
+      "median": 86.83,
+      "std": 169.88,
+      "variance": 28859.35,
+      "min": 2.76,
+      "max": 4029.65,
+      "q25": 46.21,
+      "q75": 166.21,
+      "p95": 422.53,
+      "cv_pct": 122.6
+    },
+    "payment": {
+      "count": 17864,
+      "sum": 475754.01,
+      "mean": 26.63,
+      "median": 16.93,
+      "std": 30.45,
+      "variance": 927.08,
+      "min": 0.5,
+      "max": 558.66,
+      "q25": 8.81,
+      "q75": 32.92,
+      "p95": 82.01,
+      "cv_pct": 114.3
+    },
+    "transfer_in": {
+      "count": 6610,
+      "sum": 298307.1,
+      "mean": 45.13,
+      "median": 31.41,
+      "std": 45.2,
+      "variance": 2042.84,
+      "min": 0.63,
+      "max": 639.39,
+      "q25": 16.98,
+      "q75": 57.91,
+      "p95": 131.36,
+      "cv_pct": 100.2
+    },
+    "transfer_out": {
+      "count": 6610,
+      "sum": 298307.1,
+      "mean": 45.13,
+      "median": 31.41,
+      "std": 45.2,
+      "variance": 2042.84,
+      "min": 0.63,
+      "max": 639.39,
+      "q25": 16.98,
+      "q75": 57.91,
+      "p95": 131.36,
+      "cv_pct": 100.2
+    },
+    "withdrawal": {
+      "count": 4090,
+      "sum": 294433.39,
+      "mean": 71.99,
+      "median": 54.78,
+      "std": 62.59,
+      "variance": 3918.08,
+      "min": 3.23,
+      "max": 993.77,
+      "q25": 32.26,
+      "q75": 90.71,
+      "p95": 186.69,
+      "cv_pct": 87.0
+    }
+  },
+  "transactions_total": 66011,
+  "success_share_pct": 92.45,
+  "peak_hour": 12,
+  "busiest_weekday_0_mon": 4
+}

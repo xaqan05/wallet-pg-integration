@@ -1,0 +1,24 @@
+{
+  "naive": {
+    "threads": 50,
+    "successful_calls": 50,
+    "expected_from": 500.0,
+    "actual_from": 980.0,
+    "expected_to": 500.0,
+    "actual_to": 30.0,
+    "money_total_after": 1010.0,
+    "money_total_before": 1000.0,
+    "seconds": 0.33
+  },
+  "locked": {
+    "threads": 50,
+    "successful_calls": 50,
+    "expected_from": 500.0,
+    "actual_from": 500.0,
+    "expected_to": 500.0,
+    "actual_to": 500.0,
+    "money_total_after": 1000.0,
+    "money_total_before": 1000.0,
+    "seconds": 1.9
+  }
+}

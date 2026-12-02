@@ -1,0 +1,55 @@
+{
+  "missing_values_raw": {
+    "users": {
+      "phone": 101,
+      "city": 51
+    },
+    "transactions": {
+      "amount": 40,
+      "failure_reason": 62089,
+      "merchant_category": 44668,
+      "transfer_id": 50744
+    }
+  },
+  "dtypes_after": {
+    "external_id": "object",
+    "wallet_id": "int64",
+    "txn_type": "object",
+    "amount": "float64",
+    "status": "object",
+    "failure_reason": "object",
+    "merchant_category": "object",
+    "transfer_id": "Int64",
+    "created_at": "datetime64[ns]"
+  },
+  "users": {
+    "rows_in": 5120,
+    "exact_duplicates_removed": 120,
+    "duplicate_emails_removed": 0,
+    "phones_reformatted": 1471,
+    "phones_missing": 100,
+    "cities_normalized": 375,
+    "rows_out": 5000
+  },
+  "wallets": {
+    "rows_in": 6643,
+    "currency_case_fixed": 199,
+    "rows_out": 6643
+  },
+  "transfers": {
+    "rows_in": 8696,
+    "duplicates_removed": 40,
+    "rows_out": 8656
+  },
+  "transactions": {
+    "rows_in": 66963,
+    "duplicates_removed": 792,
+    "decimal_comma_fixed": 1983,
+    "invalid_amount_removed": 80,
+    "invalid_type_removed": 40,
+    "orphan_wallet_removed": 40,
+    "dates_reformatted": 1980,
+    "invalid_date_removed": 0,
+    "rows_out": 66011
+  }
+}
