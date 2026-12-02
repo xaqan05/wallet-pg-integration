@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16
+    container_name: wallet_db
+    environment:
+      POSTGRES_USER: wallet
+      POSTGRES_PASSWORD: wallet
+      POSTGRES_DB: wallet
+    ports:
+      # 5433: müəllimin kompüterində lokal PostgreSQL 5432-də işləsə belə toqquşma olmasın
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U wallet -d wallet"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    container_name: wallet_app
+    environment:
+      DATABASE_URL: postgresql+psycopg://wallet:wallet@db:5432/wallet
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+    command: ["python", "-m", "src.main", "all"]
+
+volumes:
+  pgdata:
